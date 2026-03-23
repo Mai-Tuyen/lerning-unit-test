@@ -1,16 +1,16 @@
 // Author: TrungQuanDev: https://youtube.com/@trungquandev
-import React from "react"
-import { useForm } from "react-hook-form"
+import React from "react";
+import { useForm } from "react-hook-form";
 
 type FormValues = {
-  email: string
-  password: string
-}
+  email: string;
+  password: string;
+};
 
 type SignUpFormProps = {
-  onSubmit: (data: FormValues) => void
-  defaultValues?: FormValues
-}
+  onSubmit: (data: FormValues) => void;
+  defaultValues?: FormValues;
+};
 
 export const SignUpForm: React.FC<SignUpFormProps> = ({
   onSubmit,
@@ -23,16 +23,23 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
     formState: { errors },
   } = useForm<FormValues>({
     defaultValues,
-  })
+  });
 
   const handleFormSubmit = (data: FormValues) => {
-    onSubmit(data)
-    reset()
-  }
+    onSubmit(data);
+    reset();
+  };
 
   return (
     <form onSubmit={handleSubmit(handleFormSubmit)}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "8px",
+        }}
+      >
         <label>Email:</label>
         <input
           {...register("email", {
@@ -44,10 +51,19 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
           })}
           placeholder="Enter email"
         />
-        {errors.email && <span style={{ color: "red"}}>{errors.email.message}</span>}
+        {errors.email && (
+          <span style={{ color: "red" }}>{errors.email.message}</span>
+        )}
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "8px",
+        }}
+      >
         <label>Password:</label>
         <input
           type="password"
@@ -60,10 +76,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
           })}
           placeholder="Enter password"
         />
-        {errors.password && <span style={{ color: "red"}}> {errors.password.message}</span>}
+        {errors.password && (
+          <span style={{ color: "red" }}> {errors.password.message}</span>
+        )}
       </div>
 
       <button type="submit">Submit</button>
     </form>
-  )
-}
+  );
+};
